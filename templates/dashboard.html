@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gaming Check</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <meta http-equiv="refresh" content="10">
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <h1>Gaming Check</h1>
+      <div class="summary-pill">{{.UpCount}} / {{.Total}} UP</div>
+    </div>
+    <p class="subtitle">Live network health monitoring &mdash; refreshes every 10s</p>
+  </header>
+
+  <div class="card-grid">
+    {{range .Results}}
+    <div class="card {{if .Up}}card-up{{else}}card-down{{end}}">
+      <div class="card-top">
+        <span class="card-name">{{.Target.Name}}</span>
+        <span class="badge {{if .Up}}badge-up{{else}}badge-down{{end}}">
+          {{if .Up}}UP{{else}}DOWN{{end}}
+        </span>
+      </div>
+      <div class="card-url">{{.Target.URL}}</div>
+      <div class="card-stats">
+        <div class="stat">
+          <div class="stat-label">Status</div>
+          <div class="stat-value">{{if .Up}}{{.StatusCode}}{{else}}&mdash;{{end}}</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Response Time</div>
+          <div class="stat-value">{{.ResponseTime}}</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Checked At</div>
+          <div class="stat-value">{{.CheckedAt.Format "15:04:05"}}</div>
+        </div>
+      </div>
+    </div>
+    {{end}}
+  </div>
+</body>
+</html>
+
